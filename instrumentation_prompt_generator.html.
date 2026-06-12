@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Process Instrumentation Lesson Prompt Generator</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f4c75, #3282b8);
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+
+    header {
+      background: #1b262c;
+      color: white;
+      text-align: center;
+      padding: 25px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 18px;
+      color: #0f4c75;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: #0f4c75;
+      color: white;
+      border: none;
+      padding: 13px 20px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #3282b8;
+      transform: scale(1.03);
+    }
+
+    .clear-btn {
+      background: #9b2226;
+    }
+
+    .clear-btn:hover {
+      background: #bb3e03;
+    }
+
+    .output-box {
+      margin-top: 30px;
+      background: #f4f8fb;
+      border-left: 6px solid #0f4c75;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    #generatedPrompt {
+      width: 100%;
+      min-height: 320px;
+      font-family: Consolas, monospace;
+      background: #ffffff;
+      border: 1px solid #bbb;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: #555;
+      margin-top: 8px;
+    }
+
+    footer {
+      text-align: center;
+      color: white;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Process Instrumentation Lesson Prompt Generator</h1>
+    <p>Create detailed AI prompts for lessons, activities, labs, and classroom instruction.</p>
+  </header>
+
+  <main class="container">
+
+    <div class="grid">
+      <div>
+        <label for="lessonTitle">Lesson Title</label>
+        <input type="text" id="lessonTitle" placeholder="Example: Pressure Measurement and Transmitters">
+      </div>
+
+      <div>
+        <label for="audience">Audience</label>
+        <input type="text" id="audience" placeholder="Example: First-year Process Technology students">
+      </div>
+    </div>
+
+    <label for="lessonObjectives">Lesson Objectives</label>
+    <textarea id="lessonObjectives" placeholder="Example: Define pressure, identify common pressure instruments, explain how pressure transmitters work..."></textarea>
+
+    <label for="topicsCovered">Topics Covered</label>
+    <textarea id="topicsCovered" placeholder="Example: Gauge pressure, absolute pressure, differential pressure, Bourdon tubes, pressure switches, smart transmitters..."></textarea>
+
+    <label for="keyTerms">Key Terms</label>
+    <textarea id="keyTerms" placeholder="Example: PSI, PSIA, PSIG, DP cell, transmitter, calibration, span, zero, setpoint..."></textarea>
+
+    <div class="grid">
+      <div>
+        <label for="activityTypes">Types of Activities</label>
+        <select id="activityTypes">
+          <option value="">Select an activity type</option>
+          <option>Hands-on lab</option>
+          <option>Interactive classroom activity</option>
+          <option>Group problem-solving activity</option>
+          <option>Case study</option>
+          <option>Simulation-based activity</option>
+          <option>Vocabulary review game</option>
+          <option>Troubleshooting scenario</option>
+          <option>Lecture with guided practice</option>
+          <option>Assessment or quiz</option>
+          <option>Combination of multiple activities</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="activityLength">Length of Activity</label>
+        <input type="text" id="activityLength" placeholder="Example: 50 minutes, 2 hours, one class period">
+      </div>
+    </div>
+
+    <label for="additionalRequirements">Additional Requirements</label>
+    <textarea id="additionalRequirements" placeholder="Example: Include safety reminders, instructor notes, student worksheet, materials list, assessment questions, and real-world refinery examples."></textarea>
+
+    <div class="buttons">
+      <button onclick="generatePrompt()">Generate Prompt</button>
+      <button onclick="copyPrompt()">Copy Prompt</button>
+      <button class="clear-btn" onclick="clearForm()">Clear Form</button>
+    </div>
+
+    <section class="output-box">
+      <h2>Generated Prompt</h2>
+      <p class="note">Copy and paste this prompt into ChatGPT, Claude, Gemini, Copilot, or another AI platform.</p>
+      <textarea id="generatedPrompt" readonly></textarea>
+    </section>
+
+  </main>
+
+  <footer>
+    Created for Process Instrumentation Instruction
+  </footer>
+
+  <script>
+    function generatePrompt() {
+      const lessonTitle = document.getElementById("lessonTitle").value;
+      const lessonObjectives = document.getElementById("lessonObjectives").value;
+      const topicsCovered = document.getElementById("topicsCovered").value;
+      const keyTerms = document.getElementById("keyTerms").value;
+      const audience = document.getElementById("audience").value;
+      const activityTypes = document.getElementById("activityTypes").value;
+      const activityLength = document.getElementById("activityLength").value;
+      const additionalRequirements = document.getElementById("additionalRequirements").value;
+
+      const prompt = `
+You are a community college instructor teaching Process Instrumentation.
+
+Create a complete, engaging, classroom-ready lesson using the following information:
+
+LESSON TITLE:
+${lessonTitle}
+
+AUDIENCE:
+${audience}
+
+LESSON OBJECTIVES:
+${lessonObjectives}
+
+TOPICS COVERED:
+${topicsCovered}
+
+KEY TERMS:
+${keyTerms}
+
+TYPE OF ACTIVITY:
+${activityTypes}
+
+LENGTH OF ACTIVITY:
+${activityLength}
+
+ADDITIONAL REQUIREMENTS:
+${additionalRequirements}
+
+Please include the following in the lesson:
+
+1. Lesson overview
+2. Student learning objectives
+3. Required materials and equipment
+4. Key vocabulary with student-friendly definitions
+5. Instructor preparation notes
+6. Step-by-step lesson procedure
+7. Interactive activity instructions
+8. Real-world process industry examples
+9. Safety considerations
+10. Student discussion questions
+11. Formative assessment questions
+12. Exit ticket or reflection activity
+13. Optional extension activity
+14. Instructor answer key, when appropriate
+
+The lesson should be appropriate for community college students in Process Technology or Instrumentation Technology. Make it practical, applied, and connected to real refinery, chemical plant, or industrial process examples.
+`;
+
+      document.getElementById("generatedPrompt").value = prompt.trim();
+    }
+
+    function copyPrompt() {
+      const promptBox = document.getElementById("generatedPrompt");
+      promptBox.select();
+      promptBox.setSelectionRange(0, 99999);
+      document.execCommand("copy");
+      alert("Prompt copied to clipboard!");
+    }
+
+    function clearForm() {
+      document.getElementById("lessonTitle").value = "";
+      document.getElementById("lessonObjectives").value = "";
+      document.getElementById("topicsCovered").value = "";
+      document.getElementById("keyTerms").value = "";
+      document.getElementById("audience").value = "";
+      document.getElementById("activityTypes").value = "";
+      document.getElementById("activityLength").value = "";
+      document.getElementById("additionalRequirements").value = "";
+      document.getElementById("generatedPrompt").value = "";
+    }
+  </script>
+
+</body>
+</html>
